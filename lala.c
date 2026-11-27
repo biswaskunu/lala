@@ -19,6 +19,7 @@
 #define ABUF_INIT {NULL, 0}
 #define LALA_VERSION "0.0.1"
 #define TAB_STOP 8
+#define LALA_QUIT_TIMES 2
 
 // funtion def 
 void editorSetStatusMessage(const char *fmt, ...);
@@ -346,6 +347,8 @@ void editorMoveCursor(int key) {
     if (E.cx > rowlen) E.cx = rowlen;
 }
 void editorProcessKeyPress(){
+    static int quit_times = LALA_QUIT_TIMES;
+
     int c = editorReadKey();
 
     switch (c) {
@@ -354,6 +357,11 @@ void editorProcessKeyPress(){
             break;
 
         case CTRL_KEY('q'):
+              if (E.dirty && quit_times > 0) {
+                editorSetStatusMessage("WARNING!!! File has unsaved changes. Press Ctrl-Q %d more times to quit.", quit_times);
+                quit_times--;
+                return;
+            }
             write(STDOUT_FILENO, "\x1b[2J", 4);
             write(STDOUT_FILENO, "\x1b[H", 3);
             exit(0);
@@ -408,6 +416,7 @@ void editorProcessKeyPress(){
             editorInsertChar(c);
             break;
     }
+    quit_times = LALA_QUIT_TIMES;
 }
 
 // initalization
