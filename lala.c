@@ -27,6 +27,7 @@ typedef struct erow {
     char *render;
 } erow;
 enum editorKey {
+    BACKSPACE = 127,
     ARROW_LEFT  = 1000,
     ARROW_RIGHT,
     ARROW_UP,
@@ -301,6 +302,10 @@ void editorProcessKeyPress(){
     int c = editorReadKey();
 
     switch (c) {
+        case '\r':
+            // tofo
+            break;
+
         case CTRL_KEY('q'):
             write(STDOUT_FILENO, "\x1b[2J", 4);
             write(STDOUT_FILENO, "\x1b[H", 3);
@@ -313,6 +318,12 @@ void editorProcessKeyPress(){
         case END_KEY:
             if (E.cy < E.numrows)
                 E.cx = E.row[E.cy].size;
+            break;
+
+        case BACKSPACE:
+        case CTRL_KEY('h'):
+        case DEL_KEY:
+            //todo
             break;
 
         case PAGE_UP:
@@ -336,7 +347,12 @@ void editorProcessKeyPress(){
         case ARROW_RIGHT:
             editorMoveCursor(c);
             break;
-                
+
+        case CTRL_KEY('l'):
+        case '\x1b':
+            // todo
+            break;
+
         default:
             editorInsertChar(c);
             break;
