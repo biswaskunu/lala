@@ -1,4 +1,5 @@
 Hello world
 test line 1
 test line 2
+test line 3 - we got the editor ready
 we are cooked gang
